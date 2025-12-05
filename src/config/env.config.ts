@@ -140,4 +140,16 @@ export class EnvConfig {
   @IsNotEmpty()
   @IsString()
   SERVICES_HEALTH_URL!: string;
+
+  @IsString()
+  JWT_SECRET!: string;
+
+  @IsString()
+  JWT_EXPIRATION_TIME!: string;
+
+  @IsString()
+  JWT_REFRESH_SECRET!: string;
+
+  @IsString()
+  JWT_REFRESH_EXPIRATION_TIME!: string;
 }

@@ -55,6 +55,10 @@ const envConfig = registerAs(
       APP_LOGS_URL: process.env['APP_LOGS_URL'] || '',
       DEV_DOCS_URL: process.env['DEV_DOCS_URL'] || '',
       SERVICES_HEALTH_URL: process.env['SERVICES_HEALTH_URL'] || '',
+      JWT_SECRET: process.env['JWT_SECRET'] || 'supersecretjwtkey',
+      JWT_EXPIRATION_TIME: process.env['JWT_EXPIRATION_TIME'] || '15m',
+      JWT_REFRESH_SECRET: process.env['JWT_REFRESH_SECRET'] || 'supersecretrefreshkey',
+      JWT_REFRESH_EXPIRATION_TIME: process.env['JWT_REFRESH_EXPIRATION_TIME'] || '7d',
     }) as EnvConfig
 );
 
@@ -109,6 +113,10 @@ const validationSchema = Joi.object({
   APP_LOGS_URL: Joi.string().required(),
   DEV_DOCS_URL: Joi.string().required(),
   SERVICES_HEALTH_URL: Joi.string().required(),
+  JWT_SECRET: Joi.string().default('supersecretjwtkey'),
+  JWT_EXPIRATION_TIME: Joi.string().default('15m'),
+  JWT_REFRESH_SECRET: Joi.string().default('supersecretrefreshkey'),
+  JWT_REFRESH_EXPIRATION_TIME: Joi.string().default('7d'),
 });
 
 @Module({

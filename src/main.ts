@@ -18,6 +18,7 @@ import { ErrorHandlerService } from '@common/services/error-handler.service';
 import { TraceIdInterceptor } from '@interceptors/trace-id.interceptor';
 import { TracingInterceptor } from '@interceptors/tracing.interceptor';
 import { copyStaticAssets } from '@common/helpers/copy-static-assets';
+// import * as cookieParser from 'cookie-parser';
 
 async function bootstrap() {
   const environment = process.env['NODE_ENV'] || 'development';
@@ -45,6 +46,7 @@ async function bootstrap() {
     allowedHeaders:
       'Content-Type, Accept, Authorization, x-forwarded-for, x-client-ip, x-real-ip, referer, user-agent, x-forwarded-host, x-forwarded-user-agent, referrer, x-forwarded-referer, x-forwarded-origin, origin, host',
   });
+  // app.use(cookieParser());
 
   // Limit Request Size to 1MB
   app.use(bodyParser.json({ limit: '1mb' }));
@@ -57,10 +59,20 @@ async function bootstrap() {
 
   if (!isProd) {
     const config = new DocumentBuilder()
-      .setTitle('Project/App Name APIs')
-      .setDescription('API documentation for the backend services of Project/App Name')
+      .setTitle('LocalBillingHub APIs')
+      .setDescription('API documentation for the backend services of LocalBillingHub')
       .setVersion('1.0')
-      // .addBearerAuth()
+      .addBearerAuth(
+        {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+          in: 'header',
+        },
+        'access-token'
+      )
+      // .addCookieAuth('sid')
+      // .addCookieAuth('refresh_token')
       .build();
     const document = SwaggerModule.createDocument(app, config);
     // ❌ remove unwanted route manually from swagger document
@@ -94,7 +106,7 @@ async function bootstrap() {
   const expressApp = app.getHttpAdapter().getInstance() as any;
   expressApp.get(['/', '/v1', '/dev-tools', '/v1/queues'], (_: any, res: Response) => {
     res.status(200).render('default', {
-      app: 'Project/App Name',
+      app: 'LocalBillingHub',
       environment,
       isProd,
       message: isProd
@@ -111,7 +123,7 @@ async function bootstrap() {
   const port = process.env['PORT'] || 3000;
   await app.listen(port, '0.0.0.0');
   const appUrl = await app.getUrl();
-  Logger.log(`App is running on ${appUrl}`, 'Project/App Name');
+  Logger.log(`App is running on ${appUrl}`, 'LocalBillingHub');
   await copyStaticAssets();
 }
 

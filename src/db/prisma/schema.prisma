@@ -43,3 +43,51 @@ model db_audit_logs {
   new_value       Json?
   triggered_by    String?   @default(dbgenerated("CURRENT_USER"))
 }
+
+model device_sessions {
+  id           String    @id @db.Uuid
+  user_id      String    @db.Uuid
+  tenant_id    String    @db.Uuid
+  device_info  String?
+  refresh_hash String
+  revoked_at   DateTime? @db.Timestamptz(6)
+  created_at   DateTime? @default(now()) @db.Timestamptz(6)
+  tenants      tenants   @relation(fields: [tenant_id], references: [id])
+  users        users     @relation(fields: [user_id], references: [id])
+}
+
+model plans {
+  id                     String    @id @db.Uuid
+  code                   String    @unique
+  name                   String
+  api_limit              Int
+  event_limit            Int
+  webhook_limit          Int
+  max_users              Int
+  overage_per_1000_minor BigInt
+  soft_limit_ratio       Decimal   @default(0.800) @db.Decimal(4, 3)
+  created_at             DateTime? @default(now()) @db.Timestamptz(6)
+  tenants                tenants[]
+}
+
+model tenants {
+  id              String            @id @db.Uuid
+  name            String
+  plan_code       String
+  created_at      DateTime?         @default(now()) @db.Timestamptz(6)
+  device_sessions device_sessions[]
+  plans           plans             @relation(fields: [plan_code], references: [code])
+  users           users[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model users {
+  id              String            @id @db.Uuid
+  tenant_id       String            @db.Uuid
+  email           String            @unique
+  password_hash   String?
+  role            String
+  created_at      DateTime?         @default(now()) @db.Timestamptz(6)
+  device_sessions device_sessions[]
+  tenants         tenants           @relation(fields: [tenant_id], references: [id])
+}
