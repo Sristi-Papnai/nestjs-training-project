@@ -29,6 +29,9 @@ import { DevToolsMiddleware } from '@middlewares/dev-tool.middleware';
 import { RouteNames } from '@common/route-names';
 import { CookieAuthMiddleware } from '@middlewares/cookies.middleware';
 import { AuthModule } from './api/auth/auth.module';
+import { UsersModule } from './api/users/users.module';
+import { PlansModule } from './api/plans/plans.module';
+import { TenantsModule } from './api/tenants/tenants.module';
 
 const configService = new ConfigService<EnvConfig>();
 
@@ -105,6 +108,9 @@ const cacheModule = CacheModule.registerAsync({
 
     // APIs
     AuthModule,
+    UsersModule,
+    PlansModule,
+    TenantsModule,
     MetricsModule,
     HealthModule,
     DevToolsModule,

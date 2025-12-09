@@ -77,7 +77,11 @@ async function bootstrap() {
     const document = SwaggerModule.createDocument(app, config);
     // ❌ remove unwanted route manually from swagger document
     // delete document.paths['/v1/metrics'];
-    SwaggerModule.setup(RouteNames.API_DOCS, app, document);
+    SwaggerModule.setup(RouteNames.API_DOCS, app, document, {
+      swaggerOptions: {
+        persistAuthorization: true,
+      },
+    });
   }
 
   // Use global filters and pipes

@@ -17,4 +17,12 @@ export class PlansRepository {
       where: { code: 'STARTUP' },
     });
   }
+
+  async findAll(): Promise<plans[]> {
+    return this.db.plans.findMany({
+      orderBy: {
+        created_at: 'asc',
+      },
+    });
+  }
 }
