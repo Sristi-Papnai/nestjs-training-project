@@ -11,7 +11,7 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import { JwtAuthGuard, AuthenticatedRequest } from '../auth/guards/jwt-auth.guard';
-import { RolesGuard, Roles } from './guards/roles.guard';
+import { RolesGuard, Roles } from '@common/guards/roles.guard';
 import { TenantsService } from './services/tenants.service';
 import { TenantCurrentDto } from './dto/tenant-current.dto';
 import { UpdateTenantPlanDto } from './dto/update-tenant-plan.dto';

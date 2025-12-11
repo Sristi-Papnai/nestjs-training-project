@@ -6,8 +6,8 @@ import {
   SetMetadata,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { AuthenticatedRequest } from '../../auth/guards/jwt-auth.guard';
-import { UsersRepository } from '../../users/repositories/users.repository';
+import { AuthenticatedRequest } from '../../api/auth/guards/jwt-auth.guard';
+import { UsersRepository } from '../../api/users/repositories/users.repository';
 
 export const ROLES_KEY = 'roles';
 export const Roles = (...roles: string[]) => SetMetadata(ROLES_KEY, roles);
