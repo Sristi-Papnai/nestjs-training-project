@@ -59,3 +59,12 @@ export interface IDLQFailedJobData {
   stacktrace?: string[];
   timestamp: number;
 }
+
+export interface IUsageIngestJob {
+  tenantId: string;
+  apiKeyId: string;
+  idempotencyKey?: string;
+  type: 'API' | 'EVENT' | 'WEBHOOK';
+  count: number;
+  timestamp: string; // ISO string in UTC
+}

@@ -4,10 +4,11 @@ export enum QueueName {
   NOTIFICATION = 'notification',
   DEAD_LETTER = 'dead-letter',
   CRON = 'cron',
+  USAGE_INGEST = 'usage-ingest',
 }
 
 export const QUEUE_LIST = Object.values(QueueName).filter((v): v is QueueName =>
-  Object.values(QueueName).includes(v as QueueName),
+  Object.values(QueueName).includes(v as QueueName)
 );
 
 export const DEFAULT_JOB_OPTIONS = {
@@ -38,6 +39,7 @@ export enum JobName {
   NOTIFICATION_TO_TOPIC = 'notification-to-topic',
   NOTIFICATION_SEND = 'notification-send',
   DLQ_FAILED_JOB = 'dlq_failed_job',
+  USAGE_INGEST = 'usage-ingest',
 }
 
 export enum CronJobName {

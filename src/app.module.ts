@@ -33,6 +33,8 @@ import { UsersModule } from './api/users/users.module';
 import { PlansModule } from './api/plans/plans.module';
 import { TenantsModule } from './api/tenants/tenants.module';
 import { ApiKeysModule } from './api/api-keys/api-keys.module';
+import { IngestionModule } from './api/ingestion/ingestion.module';
+import { UsageModule } from './api/usage/usage.module';
 
 const configService = new ConfigService<EnvConfig>();
 
@@ -113,6 +115,8 @@ const cacheModule = CacheModule.registerAsync({
     PlansModule,
     TenantsModule,
     ApiKeysModule,
+    IngestionModule,
+    UsageModule,
     MetricsModule,
     HealthModule,
     DevToolsModule,

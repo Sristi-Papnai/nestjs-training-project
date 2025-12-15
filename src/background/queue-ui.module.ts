@@ -9,6 +9,7 @@ import { DeadLetterQueueUIModule } from '@dead-letter-queue/deadletter-queue-ui.
 import { CronUIModule } from '@cron/cron-ui.module';
 import { NotificationQueueUIModule } from '@notification-queue/notification-queue-ui.module';
 import { EmailQueueUIModule } from '@email-queue/email-queue-ui.module';
+import { UsageIngestQueueUIModule } from './queue/usage-ingest/usage-ingest-queue-ui.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { EmailQueueUIModule } from '@email-queue/email-queue-ui.module';
     CronUIModule,
     NotificationQueueUIModule,
     EmailQueueUIModule,
+    UsageIngestQueueUIModule,
   ],
   providers: [AddingJobsToQueueManager],
   exports: [AddingJobsToQueueManager],

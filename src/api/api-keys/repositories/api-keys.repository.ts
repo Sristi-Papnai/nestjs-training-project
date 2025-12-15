@@ -26,7 +26,7 @@ export class ApiKeysRepository {
   }
 
   async findById(id: string): Promise<api_keys | null> {
-    return this.db.api_keys.findUnique({
+    return this.db.api_keys.findFirst({
       where: { id },
     });
   }
@@ -37,6 +37,12 @@ export class ApiKeysRepository {
         id,
         tenant_id: tenantId,
       },
+    });
+  }
+
+  async findByPrefix(prefix: string): Promise<api_keys | null> {
+    return this.db.api_keys.findFirst({
+      where: { prefix },
     });
   }
 
