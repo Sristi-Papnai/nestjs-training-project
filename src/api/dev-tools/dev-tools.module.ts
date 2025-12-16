@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { DevToolsController } from './dev-tools.controller';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+import { CronUIModule } from '@cron/cron-ui.module';
 
 @Module({
   imports: [
@@ -9,6 +10,7 @@ import { join } from 'path';
       rootPath: join(__dirname, 'views'),
       renderPath: '/dev-tools',
     }),
+    CronUIModule, // Import to access CronScheduler
   ],
   controllers: [DevToolsController],
   providers: [],

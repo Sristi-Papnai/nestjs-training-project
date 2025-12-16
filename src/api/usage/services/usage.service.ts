@@ -47,7 +47,7 @@ export class UsageService {
       throw new BadRequestException('From month must be before or equal to to month');
     }
 
-    const usageRecords = await this.usageRepository.findMonthlyUsage(tenantId, from, to);
+    const usageRecords = await this.usageRepository.findMonthlyUsageByRange(tenantId, from, to);
 
     const items: MonthlyUsageItemDto[] = usageRecords.map(record => ({
       month: record.month_year,

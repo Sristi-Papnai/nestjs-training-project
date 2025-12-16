@@ -5,6 +5,9 @@ export enum QueueName {
   DEAD_LETTER = 'dead-letter',
   CRON = 'cron',
   USAGE_INGEST = 'usage-ingest',
+  BILLING_ROLLOVER = 'billing-rollover',
+  INVOICE_GENERATE = 'invoice-generate',
+  WEBHOOK_DISPATCH = 'webhook-dispatch',
 }
 
 export const QUEUE_LIST = Object.values(QueueName).filter((v): v is QueueName =>
@@ -40,8 +43,12 @@ export enum JobName {
   NOTIFICATION_SEND = 'notification-send',
   DLQ_FAILED_JOB = 'dlq_failed_job',
   USAGE_INGEST = 'usage-ingest',
+  BILLING_ROLLOVER = 'billing-rollover',
+  INVOICE_GENERATE = 'invoice-generate',
+  WEBHOOK_DISPATCH = 'webhook-dispatch',
 }
 
 export enum CronJobName {
   DAILY_MAIL = 'daily-mail',
+  BILLING_ROLLOVER = 'billing-rollover',
 }

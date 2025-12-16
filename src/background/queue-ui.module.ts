@@ -10,6 +10,9 @@ import { CronUIModule } from '@cron/cron-ui.module';
 import { NotificationQueueUIModule } from '@notification-queue/notification-queue-ui.module';
 import { EmailQueueUIModule } from '@email-queue/email-queue-ui.module';
 import { UsageIngestQueueUIModule } from './queue/usage-ingest/usage-ingest-queue-ui.module';
+import { BillingRolloverQueueUIModule } from './queue/billing-rollover/billing-rollover-queue-ui.module';
+import { InvoiceGenerateQueueUIModule } from './queue/invoice-generate/invoice-generate-queue-ui.module';
+import { WebhookDispatchQueueUIModule } from './queue/webhook-dispatch/webhook-dispatch-queue-ui.module';
 
 @Module({
   imports: [
@@ -28,6 +31,9 @@ import { UsageIngestQueueUIModule } from './queue/usage-ingest/usage-ingest-queu
     NotificationQueueUIModule,
     EmailQueueUIModule,
     UsageIngestQueueUIModule,
+    BillingRolloverQueueUIModule,
+    InvoiceGenerateQueueUIModule,
+    WebhookDispatchQueueUIModule,
   ],
   providers: [AddingJobsToQueueManager],
   exports: [AddingJobsToQueueManager],

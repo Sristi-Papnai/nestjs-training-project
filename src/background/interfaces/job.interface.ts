@@ -68,3 +68,18 @@ export interface IUsageIngestJob {
   count: number;
   timestamp: string; // ISO string in UTC
 }
+
+export interface IBillingRolloverJob {
+  monthYear: string; // e.g. '2025-11'
+}
+
+export interface IInvoiceGenerateJob {
+  tenantId: string;
+  monthYear: string; // e.g. '2025-11'
+}
+
+export interface IWebhookDispatchJob {
+  tenantId: string;
+  eventType: 'quota.soft_exceeded' | 'quota.hard_exceeded' | 'invoice.generated';
+  payload: any;
+}

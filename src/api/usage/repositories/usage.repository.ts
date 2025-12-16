@@ -22,7 +22,7 @@ export class UsageRepository {
     });
   }
 
-  async findMonthlyUsage(
+  async findMonthlyUsageByRange(
     tenantId: string,
     fromMonthYear: string,
     toMonthYear: string
@@ -49,6 +49,17 @@ export class UsageRepository {
       where: {
         tenant_id: tenantId,
         month_year: monthYear,
+      },
+    });
+  }
+
+  async findMonthlyUsage(tenantId: string, monthYear: string): Promise<usage_monthly | null> {
+    return this.db.usage_monthly.findUnique({
+      where: {
+        tenant_id_month_year: {
+          tenant_id: tenantId,
+          month_year: monthYear,
+        },
       },
     });
   }
